@@ -124,7 +124,7 @@ def my_applications():
     db = get_db(); cur = db.cursor(dictionary=True)
     uid = session['user_id']
     cur.execute("""SELECT a.*, j.title, j.location, j.job_type, j.salary_min, j.salary_max,
-                   e.company_name, e.logo_url
+                   e.company_name, e.logo_url, a.interview_notes
                    FROM applications a JOIN jobs j ON a.job_id=j.id
                    JOIN employer_profiles e ON j.employer_id=e.user_id
                    WHERE a.applicant_id=%s ORDER BY a.applied_at DESC""", (uid,))
