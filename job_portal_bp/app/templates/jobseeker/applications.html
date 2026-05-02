@@ -32,6 +32,7 @@
             <th>Interview Date</th>
             <th>Applied On</th>
             <th>Actions</th>
+            <th>Remarks</th>
           </tr>
         </thead>
         <tbody>
@@ -67,6 +68,9 @@
               {% elif app.status == 'hired' %}
               <span class="badge badge-hired">🎉 Hired!</span>
               {% endif %}
+            </td>
+            <td>
+              <div style="font-weight:500;">{{ app.interview_notes }}</div>
             </td>
           </tr>
           {% endfor %}
